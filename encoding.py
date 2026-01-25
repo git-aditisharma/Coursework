@@ -13,4 +13,6 @@ msg.set_content("This email shows Base64 encoding with SMTP over TLS.")
 
 with open("sample.pdf", "rb") as file:
     binary_data = file.read()
+encoded_data = base64.b64encode(binary_data)
   
+
