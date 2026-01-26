@@ -19,7 +19,9 @@ msg.add_attachment(
     encoded_data,
     maintype="application",
     subtype="pdf",
-    filename="sample.pdf"
+    filename="sample.pdf",
+    cte = "base64"
 )
+
 
 
