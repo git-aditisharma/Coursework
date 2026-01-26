@@ -15,4 +15,11 @@ with open("sample.pdf", "rb") as file:
     binary_data = file.read()
 encoded_data = base64.b64encode(binary_data)
   
+msg.add_attachment(
+    encoded_data,
+    maintype="application",
+    subtype="pdf",
+    filename="sample.pdf"
+)
+
 
