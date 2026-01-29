@@ -2,7 +2,9 @@
 # importing libraries
 import base64
 import smtplib
+import os
 from email.message import EmailMessage
+from urllib.parse import quote, unquote
 
 #setting the sender, receiver, subject, and message body
 msg = EmailMessage()
@@ -22,10 +24,15 @@ msg.add_attachment(
     filename="sample.pdf",
     cte = "base64"
 )
+#getting email password safely from environment variable
+password = os.getenv("EMAIL_APP_PASSWORD_PASTE")
+
 #SMTP SSL connection
 with smtplib.SMTP_SSL("smtplib.gmail.com", 465) as server:
     server.login("theaditisharma12@gmail.com", "YOUR_APP_PASSWORD_HERE_PASTE") #App password is not hardcoded for security reasons
     server.send_message(msg)
+    
+
 
 
 
