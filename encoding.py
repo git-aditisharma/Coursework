@@ -31,6 +31,12 @@ with smtplib.SMTP_SSL("smtplib.gmail.com", 465) as server:
 import os
 password =os.getenv("EMAIL_APP_PASSWORD_PASTE")
 
+message = "Aditi Sharma Batch 39 C"
+message_bytes = message.encode("utf-8")
+encoded_bytes = base64.b64encode(message_bytes)
+encoded_message = encoded_bytes.decode("utf-8")
+
+
 
 
 
