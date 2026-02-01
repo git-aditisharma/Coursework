@@ -39,6 +39,10 @@ encoded_message = encoded_bytes.decode("utf-8")
 decoded_bytes = base64.b64decode(encoded_message)
 decoded_message = decoded_bytes.decode("utf-8")
 
+print("Original Message:", message)
+print("Base64 Encoded Message:", encoded_message)
+print("Decoded Message:", decoded_message)
+
 
 
 
