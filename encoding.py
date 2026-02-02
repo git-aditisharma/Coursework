@@ -43,6 +43,11 @@ print("Original Message:", message)
 print("Base64 Encoded Message:", encoded_message)
 print("Decoded Message:", decoded_message)
 
+from urllib.parse import quote, unquote
+message = "This is URL Encoding by Aditi Sharma"
+url_encoded = quote(message)
+
+
 
 
 
