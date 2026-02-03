@@ -47,6 +47,8 @@ from urllib.parse import quote, unquote
 message = "This is URL Encoding by Aditi Sharma"
 url_encoded = quote(message)
 
+decoded_message = unquote(url_encoded)
+
 
 
 
