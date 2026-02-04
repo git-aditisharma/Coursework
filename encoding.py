@@ -49,6 +49,11 @@ url_encoded = quote(message)
 
 decoded_message = unquote(url_encoded)
 
+print("Original Message:", message)
+print("URL Encoded Message:", url_encoded)
+print("Decoded Message:", decoded_message)
+
+
 
 
 
