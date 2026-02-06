@@ -44,12 +44,15 @@ message_bytes = message.encode("utf-8")
 encoded_bytes = base64.b64encode(message_bytes)
 #Coverting encoded back again into string
 encoded_message = encoded_bytes.decode("utf-8")
-
+#converts the Base64 string back into binary data
 decoded_bytes = base64.b64decode(encoded_message)
+#converts those raw bytes back into human readale string using UTF-8 character encoding.
 decoded_message = decoded_bytes.decode("utf-8")
-
+#prints the initial source string before any transformation
 print("Original Message:", message)
+#prints the message in scrambled, Base64-safe text format
 print("Base64 Encoded Message:", encoded_message)
+#prints the final result of the decoding process for verification of the message
 print("Decoded Message:", decoded_message)
 
 from urllib.parse import quote, unquote
@@ -61,6 +64,7 @@ decoded_message = unquote(url_encoded)
 print("Original Message:", message)
 print("URL Encoded Message:", url_encoded)
 print("Decoded Message:", decoded_message)
+
 
 
 
