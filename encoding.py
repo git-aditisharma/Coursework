@@ -55,8 +55,11 @@ print("Base64 Encoded Message:", encoded_message)
 #prints the final result of the decoding process for verification of the message
 print("Decoded Message:", decoded_message)
 
+#importing functions to perform URL encoding and decoding
 from urllib.parse import quote, unquote
+#original message to be URL-encoded
 message = "This is URL Encoding by Aditi Sharma"
+#encode the message for safe inclusion in URLs
 url_encoded = quote(message)
 
 decoded_message = unquote(url_encoded)
@@ -64,6 +67,7 @@ decoded_message = unquote(url_encoded)
 print("Original Message:", message)
 print("URL Encoded Message:", url_encoded)
 print("Decoded Message:", decoded_message)
+
 
 
 
