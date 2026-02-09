@@ -61,12 +61,13 @@ from urllib.parse import quote, unquote
 message = "This is URL Encoding by Aditi Sharma"
 #encode the message for safe inclusion in URLs
 url_encoded = quote(message)
-
+#decode the URL encoded text back to its original readable form
 decoded_message = unquote(url_encoded)
 
 print("Original Message:", message)
 print("URL Encoded Message:", url_encoded)
 print("Decoded Message:", decoded_message)
+
 
 
 
