@@ -63,10 +63,13 @@ message = "This is URL Encoding by Aditi Sharma"
 url_encoded = quote(message)
 #decode the URL encoded text back to its original readable form
 decoded_message = unquote(url_encoded)
-
+#display the original message before decoding
 print("Original Message:", message)
+#display the URL-encoded version of the message
 print("URL Encoded Message:", url_encoded)
+#display the decoded message to confirm it matches the original
 print("Decoded Message:", decoded_message)
+
 
 
 
