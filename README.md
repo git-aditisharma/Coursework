@@ -20,3 +20,6 @@ The project showcases how data is "wrapped" for different network protocols:
 Base64 Encoding: Converts binary files (like PDFs) and UTF-8 text into an ASCII-safe format, ensuring data integrity when passing through text-only email servers.
 
 URL Encoding: Uses urllib.parse to transform reserved characters and spaces into percent-encoded strings (e.g., %20), making them safe for web browser address bars.
+
+Protocol Standardization & Data Integrity
+Beyond simple transmission, this implementation highlights the necessity of Protocol Standardization. By converting human-readable strings and binary objects into standardized formats like Base64 and Percent-encoding, we ensure cross-platform compatibility. This prevents data corruption caused by varied character set interpretations across legacy mail servers and modern web infrastructure.
