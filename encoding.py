@@ -1,19 +1,17 @@
 # email encoding and SMTP demonstration
-# importing libraries
 import base64
 import smtplib
 from email.message import EmailMessage
 
-#setting the sender, receiver, subject, and message body
 msg = EmailMessage()
 msg['From'] = "theaditisharma21@gmail.com"
 msg['To'] = "whosaditi1@gmail.com"
 msg['Subject'] = "Base64 + SMTP Backend Demo"
 msg.set_content("This email shows Base64 encoding with SMTP over TLS.")
 
-#opening a pdf file in binary mode to prepare for enoding
 with open("sample.pdf", "rb") as file:
     binary_data = file.read()
+
 #Base64 converts binary data into text format for safe transmission
 encoded_data = base64.b64encode(binary_data)
   
@@ -69,6 +67,7 @@ print("Original Message:", message)
 print("URL Encoded Message:", url_encoded)
 #display the decoded message to confirm it matches the original
 print("Decoded Message:", decoded_message)
+
 
 
 
