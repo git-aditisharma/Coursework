@@ -1,6 +1,6 @@
 # Email Encoding & SMTP Demonstration
 A Python script that shows the process of Base64 encoding a PDF file and sending an email securely through SMTP over SSL via Gmail.
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11.8-3776AB?style=flat&logo=python&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS%20Code-Editor-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
 ![SMTP](https://img.shields.io/badge/Protocol-SMTP-FF6F00?style=flat)
 
