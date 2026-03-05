@@ -1,161 +1,207 @@
-# Encoding
-This project simulates a real-world forensics tool which verifies the hash value of any selected file. It is based on the avalanche effect: even a minor change in the file like whitespace, letter change generates a completely different hash value that verifies the tempering of the file. 
-![Python](https://img.shields.io/badge/Python-3.11.8-3776AB?style=flat&logo=python&logoColor=white)
+# Email Encoding & SMTP Demonstration
+A Python script that shows the process of Base64 encoding a PDF file and sending an email securely through SMTP over SSL via Gmail.
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat&logo=python&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS%20Code-Editor-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
-![Tkinter](https://img.shields.io/badge/GUI-Tkinter-FF6F00?style=flat)
+![SMTP](https://img.shields.io/badge/Protocol-SMTP-FF6F00?style=flat)
 
 ## Overview
 This project demonstrates:
-- SHA-256 hashing using Python's hashlib
-- GUI design & development using tkinter
-- Selection of file through fieldialog
-- Chunked file reading for efficient processing of large files
-- Hash comparison to discover if there is any tampering or alteration
+- Base64 encoding of binary file data using Python's `base64` module
+- Email composition using the `email.message` module
+- Secure email transmission using `smtplib` over SSL (port 465)
+- PDF attachment handling in outgoing emails
+- Real-world simulation of how email clients encode and send files
 
 ## Learning Outcomes
-- How crptographic hash functions work
-- How SHA-256 can be used to detect file alteration
-- Building basic Python GUI layout with Tkinter
-- Verification of digital evidence in forensics space
+- How Base64 encoding converts binary data into transmittable text
+- How SMTP protocol works for sending emails programmatically
+- Difference between SMTP and SMTP_SSL connections
+- How email attachments are encoded and embedded in messages
+- How Gmail App Passwords are used for secure authentication
 
 ## Features
-- Any file type's SHA-256 hash computation
-- No Commond Line Interface
-- Bulk reading to facilitate large sized file in absence of storage issues
-- Hash comparison with user-specified value in expected hash input field
-- Pop up alert system when verifying the hash values
+- Base64 encoding of PDF binary data for safe transmission
+- Secure SMTP_SSL connection over port 465
+- PDF file attachment support
+- Gmail authentication using App Password
+- Minimal and readable code structure for easy understanding
 
 ## Quick Start
+
+### 1. Clone the Repository
 ```
-git clone https://github.com/git-aditisharma/Digital-Evidence-Verification-Tool.git
-cd Digital-Evidence-Verification-Tool
-python hash_verifying.py
+git clone https://github.com/git-aditisharma/Encoding.git
+cd Encoding
 ```
+
+### 2. Installation Requirements
+All modules used are part of Python's standard library so zero external libraries are needed.
+
+```
+python --version  # Make sure Python 3.11.8 is installed
+```
+
+### 3. Add Your PDF File
+
+Put the PDF file you want to attach in the same directory as the script and name it:
+```
+sample.pdf
+```
+
+### 4. Run the Script
+```bash
+python encoding.py
+```
+
 
 ## Project Structure
 ```
-Digital-Evidence-Verification-Tool/
-├── README.md                # This file
-├── LICENSE                  # MIT License
-├── hash_verifying.py        # Main application script
-└── outputs/                 # Screenshots of the GUI
-    └── screenshot.png
+Encoding/
+├── README.md          # This file
+├── LICENSE            # MIT License
+├── encoding.py        # Main application script
+└── sample.pdf         # Sample PDF file used as attachment
 ```
 
-## Working Mechanism of SHA-256 Hashing
 
-Initially, compute_sha256() function is creating a new hashing object through hashlib. Then the function goes on to open the file in binary mode ("rb") so that the method can be applied consistently to files of any format like images, PDFs, or executables. Rather than loading the whole file into memory, the function loops through the file reading one 64KB chunk at a time which is not only a memory-saving technique but also a perfectly safe method for dealing with really large forsensic evidence files. The function call sha256_hash.ypdate(chunk) updates the hash with each successive block. Lastly, the file's fingerprint as a 64 characters long hexadecimal string is acquired by calling .hexdigest() after all the chunks have been processed.
+## Technical Design
 
+### Modules Used
 
-## Access Control Mechanism
+| Module          | Purpose                                           |
+|-----------------|---------------------------------------------------|
+| `base64`        | Encodes binary PDF data into Base64 format        |
+| `smtplib`       | Handles SMTP connection and email transmission    |
+| `email.message` | Constructs the email with headers and attachments |
 
-The function "verify_file" checks if the user selected file was modified or not by comparing the user given expected hash with its SHA-256 hash. Firstly, it receives the expected hash from the user using '.get()' and also removes any extra spaces using '.strip()'. Then it checks if a file was selected, and if so an error alert pops up. After that it checks if hash field is empty, and if so an error alert pops up. Now the function computes the actual hash of the file selected by the user (any file type) using 'compute_sha256()'. Finally, it compares the expected hash with the actual hash. Popup result appears if they match or they do not. 
+### Base64 Encoding Flow
 ```
-def verify_file():
-    expected_hash = expected_hash_entry.get().strip()
-
-    if not selected_file_path:
-        messagebox.showerror("Error", "Please select a file first.")
-        return
-
-    if not expected_hash:
-        messagebox.showerror("Error", "Please enter the expected hash value.")
-        return
-
-    actual_hash = compute_sha256(selected_file_path)
-
-    if actual_hash == expected_hash:
-        messagebox.showinfo("Result", "Verification successful!\nFile is intact.")
-    else:
-        messagebox.showwarning("Result", "Verification failed!\nFile may have been modified.")
+PDF File (binary) → file.read() → base64.b64encode() → encoded string
 ```
+
+### Email Transmission Flow
+```
+EmailMessage object → SMTP_SSL connection → Gmail server (port 465) → Recipient inbox
+```
+
+## Working Mechanism
+The script starts by creating an 'EmailMessage' object which includes fields for sending and receiving emails and specifying the email subject and body content. The PDF file is opened in binary mode using the "rb" option and its entire binary content is read into computer memory. The function 'base64.b64encode()' takes the binary data as input to create a Base64 encoded output which serves as the standard method for encoding email file attachments. The PDF file gets attached to the email message through the 'add_attachment()' method which requires its main type and sub type to be set as 'application / pdf'. The sender uses an App Password to authenticate after establishing a secure 'SMTP_SSL' connection to Gmail's server through port 465 to transmit his composed message via 'server.send_message(msg)'.
 
 ## Usage Instructions
 
-- Step 1: Run the code in Virtual Studio Code; a window opens
-- Step 2: Click 'Select File' button to browse and choose the designated evidence file
-- Step 3: The selected file path appears in the label below the 'Select File' button
-- Step 4: Type/Paste the known/expected SHA-256 hash of the file into the entry field
-- Step 5: Click 'Verify File Integrity' Button
-- Result: A popup appears stating if the file is intact or has been tempered with.
+### Step 1: Set Up Gmail App Password
 
-## Verification and Testing
+Gmail does not allow regular passwords for programmatic login. You must generate an App Password:
 
-**Case 1: File intact**
-<img width="975" height="475" alt="image" src="https://github.com/user-attachments/assets/d2179549-1f25-48eb-9994-0f8e8889a922" />
+1. Go to your Google Account → Security
+2. Enable 2-Step Verification
+3. Go to App Passwords and generate one
+4. Replace the password in the script with your generated App Password
 
-**Case 2:Tempered file**
-<img width="975" height="623" alt="image" src="https://github.com/user-attachments/assets/088c46ff-ac8f-4238-a9ad-5b75b5d51c12" />
+### Step 2: Update Sender and Receiver
 
-**Case 3: Large Binary File**
-<img width="975" height="570" alt="image" src="https://github.com/user-attachments/assets/b437b2db-abcd-4a4d-8252-f5ce73e33c23" />
+Edit these lines in the script with your own email addresses:
+```python
+msg['From'] = "your_email@gmail.com"
+msg['To'] = "receiver_email@gmail.com"
+```
 
-**Case 4: No file selected**
-<img width="938" height="460" alt="image" src="https://github.com/user-attachments/assets/3c70164e-6ad5-4f44-a74e-879cc1a26d66" />
+### Step 3: Place Your PDF
 
-**Case 5: Empty input field**
-<img width="975" height="543" alt="image" src="https://github.com/user-attachments/assets/038ea6c7-bc10-4eff-891d-ab6b560fc96f" />
+Put your PDF file in the same folder as the script and rename it `sample.pdf` or update this line:
+```python
+with open("sample.pdf", "rb") as file:
+```
 
-**Case 6: Whitespace in Input**
-<img width="975" height="468" alt="image" src="https://github.com/user-attachments/assets/7faf5e3d-8c5f-4bee-9c1a-16b7b9d5cd13" />
+### Step 4: Run the Script
+```bash
+python encoding.py
+```
+## Verification & Testing
 
+### Test Case 1 — Successful Email Delivery
+
+**Condition:** Valid credentials, correct PDF path, active internet connection
+
+**Expected Result:** Script runs without errors and email arrives in recipient inbox with PDF attached
+
+### Test Case 2 — Wrong App Password
+
+**Condition:** Incorrect password entered
+
+**Expected Result:**
+```
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted')
+```
+
+### Test Case 3 — PDF File Not Found
+
+**Condition:** `sample.pdf` does not exist in the directory
+
+**Expected Result:**
+```
+FileNotFoundError: [Errno 2] No such file or directory: 'sample.pdf'
+```
+
+### Test Case 4 — No Internet Connection
+
+**Condition:** Script run without active network
+
+**Expected Result:**
+```
+ConnectionRefusedError: [Errno 111] Connection refused
+```
+## Results
+
+| Test Case               | Condition             | Expected Output              |
+|-------------------------|-----------------------|------------------------------|
+| Valid credentials + PDF | Everything correct    | Email delivered successfully |
+| Wrong App Password      | Invalid login         | SMTPAuthenticationError      |
+| Missing PDF file        | File not in directory | FileNotFoundError            |
+| No internet             | Network unavailable   | ConnectionRefusedError       |
 
 ## Key Findings
-
-| Case               | Input Condition   | Result                |
-|--------------------|-------------------|-----------------------|
-| Correct hash       | File unmodified   | Verfication Successful|
-| Incorrect hash     | File tampered     | Verification failed   |
-| Large binary file  | File unmodified   | Verfication Successful|
-| No file            | File not selected | Error message         |
-| Empty hash         | Blank hash field  | Error message         |
-| Whitespace         | Gaps in hash      | Error message         |
-
-SHA-256 generates a unnique fingerprint for every file and even a single byte chnage produces a completely different hash, and '.strip()' is crucial for preventing false negative from whitespace.
-
+- Base64 encoding successfully converts binary PDF data into a transmittable format
+- SMTP_SSL over port 465 provides an encrypted connection to Gmail
+- Gmail App Passwords are required instead of regular account passwords
+- All dependencies are from Python's standard library — no pip install needed
 
 ## Documentation
-
-- evidence_verifying.py is the complete self-contained script
-- README.md is the guide and output for GUI screenshots
+- `encoding.py` — Complete self-contained script with inline comments
+- `README.md` — Project guide and documentation
+- `sample.pdf` — Sample attachment used in the demonstration
 
 ## Troubleshooting
 
-If 'tkinter' is not found on some linux systems tkinter is not bundled with Python, install it with:
-```
-sudo apt-get install python3-tk
-```
-If hash always mismatches in every attempt, make sure there are no extra spaces ow newline characters in the expected hash field. The '.strip()' in the code handles trailing whitespace but double check the copy-paste from terminals which can sometimes include a newline.
-If large files are computed slowly, it is expected for very large files (multi-GB forensic images). The 64KB chunk size balances speed and memory usage.
+### SMTPAuthenticationError
 
+Gmail blocked the login. Make sure you are using an App Password and not your regular Gmail password. Regular passwords no longer work for programmatic access.
+
+### FileNotFoundError
+
+The script cannot find `sample.pdf`. Make sure the PDF file is in the exact same folder as the script and is named correctly.
+
+### ConnectionRefusedError
+
+Check your internet connection. Port 465 must not be blocked by your firewall or network.
+
+### SSL Error
+
+Make sure you are using `SMTP_SSL` and port `465` and not `SMTP` with port `587` which requires a different setup using `starttls()`.
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-
 ## Author
-Aditi Sharma - Project development and implementation
 
-## References
+Aditi Sharma - Initial work and demonstration
 
-- Python Software Foundation. *hashlib — Secure hashes and message digests.* https://docs.python.org/3/library/hashlib.html
-- Python Software Foundation. *tkinter — Python interface to Tcl/Tk.* https://docs.python.org/3/library/tkinter.html
+## Acknowledgments & References
 
-Last Updated: February 2026
+- Python Software Foundation. *base64 — Base16, Base32, Base64, Base85 Data Encodings.* https://docs.python.org/3/library/base64.html
+- Python Software Foundation. *smtplib — SMTP protocol client.* https://docs.python.org/3/library/smtplib.html
+- Python Software Foundation. *email.message — Representing an email message.* https://docs.python.org/3/library/email.message.html
+- Google. *Sign in with App Passwords.* https://support.google.com/accounts/answer/185833
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Last Updated: March 2026
